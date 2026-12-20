@@ -1,4 +1,4 @@
-namespace core;
+namespace archive_ar_core;
 
 import std;
 

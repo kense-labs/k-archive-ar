@@ -1,7 +1,7 @@
 namespace archive_ar;
 
 import std;
-import .internal.core;
+import .internal.archive_ar_core;
 
 struct ArMember {
     name:     u8[..16] = "",
@@ -27,7 +27,7 @@ fn read_member(buf: const u8[:], max_size: i64, out: ArMember&) -> i64 {
     if buf[66] != 96 || buf[67] != 10 {
         return 2;
     }
-    let sz, ok_s = core::parse_dec_padded(buf[56..66]);
+    let sz, ok_s = archive_ar_core::parse_dec_padded(buf[56..66]);
     if !ok_s || sz < 0 || sz > max_size {
         return 3;
     }
@@ -35,7 +35,7 @@ fn read_member(buf: const u8[:], max_size: i64, out: ArMember&) -> i64 {
     if 68 + sz > buf.len {
         return 4;
     }
-    let nm = core::trim_name(buf[8..24]);
+    let nm = archive_ar_core::trim_name(buf[8..24]);
     out = ArMember { name: nm, size: sz, data_off: 68, next_off: 68 + padded };
     return 0;
 }
