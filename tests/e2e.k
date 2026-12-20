@@ -18,5 +18,18 @@ fn main() {
     bad[66] = 32;
     let rc_b = archive_ar::read_member(bad[..], 64, m);
     assert(rc_b == 2 && archive_ar::ar_diagnostic(rc_b) == "invalid_member_trailer");
+
+    // Invalid magic, leading-space size, non-digit size, truncated member & diagnostics
+    assert(archive_ar::read_member("bad", 64, m) == 1);
+    var lspace = str(buf[..]);
+    lspace[56] = 32;
+    lspace[57] = 53;
+    assert(archive_ar::read_member(lspace[..], 64, m) == 0 && m.size == 5);
+    var bad_sz = str(buf[..]);
+    bad_sz[56] = 120;
+    assert(archive_ar::read_member(bad_sz[..], 64, m) == 3);
+    assert(archive_ar::read_member(buf[..70], 64, m) == 4);
+    assert(archive_ar::ar_diagnostic(3) == "invalid_member_size");
+    assert(archive_ar::ar_diagnostic(4) == "truncated_member");
     print("E2E OK");
 }
