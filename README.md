@@ -1,6 +1,6 @@
 # k-archive-ar
 
-K0295 · 静态库归档 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0295 · 静态库归档 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Unix 静态库 ar (!<arch>\n) 归档成员解析器，校验 60 字节成员头、结束魔数 (`\n)、十进制大小与偶数对齐。
 
@@ -11,7 +11,7 @@ Unix 静态库 ar (!<arch>\n) 归档成员解析器，校验 60 字节成员头�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import archive_ar;`：
 
 ```sh
-k add kense-labs/k-archive-ar --version "^0.1.0"
+k add kense-labs/k-archive-ar --version "^0.1.1"
 k lock
 k audit
 ```
