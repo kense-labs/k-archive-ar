@@ -36,4 +36,13 @@ fn main() {
             }
         }
     }
+    var enc: u8[128] = [0; 128];
+    var elen: i64 = 0;
+    let erc = archive_ar::encode_archive("mod.o", "hello", enc, elen);
+    var m = archive_ar::ArMember { .. };
+    let rrc = archive_ar::read_member_at(enc[0..elen], 8, 64, m);
+    let rt_ok = erc == 0 && elen == 74 && rrc == 0 &&
+                archive_ar::is_ar_archive(enc[0..elen]) &&
+                m.name[..] == "mod.o" && m.size == 5 && m.next_off == 74;
+    law(idx, true, erc == 0 && rrc == 0, rt_ok);
 }

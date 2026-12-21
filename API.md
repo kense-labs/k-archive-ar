@@ -3,8 +3,12 @@
 建议导入名为 `archive_ar`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-read_member(input, options) -> Result
-ar_diagnostic(error) -> Diagnostic
+read_member(buf: const u8[:], max_size: i64, out: ArMember&) -> i64
+read_member_at(buf: const u8[:], offset: i64, max_size: i64, out: ArMember&) -> i64
+encode_header(name: const u8[:], size: i64, out: u8[:]) -> i64
+encode_archive(name: const u8[:], payload: const u8[:], out: u8[:], out_len: i64&) -> i64
+is_ar_archive(buf: const u8[:]) -> bool
+ar_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

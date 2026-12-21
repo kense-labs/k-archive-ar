@@ -31,5 +31,14 @@ fn main() {
     assert(archive_ar::read_member(buf[..70], 64, m) == 4);
     assert(archive_ar::ar_diagnostic(3) == "invalid_member_size");
     assert(archive_ar::ar_diagnostic(4) == "truncated_member");
+
+    // is_ar_archive, encode_archive, read_member_at
+    assert(archive_ar::is_ar_archive(buf[..]) && !archive_ar::is_ar_archive("bad"));
+    var enc: u8[128] = [0; 128];
+    var elen: i64 = 0;
+    assert(archive_ar::encode_archive("mod.o", "hello", enc, elen) == 0 && elen == 74);
+    assert(archive_ar::read_member(enc[0..elen], 64, m) == 0);
+    assert(m.name[..] == "mod.o" && m.size == 5 && m.next_off == 74);
+    assert(archive_ar::read_member_at(enc[0..elen], 8, 64, m) == 0 && m.size == 5);
     print("E2E OK");
 }

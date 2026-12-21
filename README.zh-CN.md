@@ -8,7 +8,7 @@
 
 ## 功能简介
 
-Unix 静态库 ar (!<arch>\n) 归档成员解析器，校验 60 字节成员头、结束魔数 (`\n)、十进制大小与偶数对齐。
+Unix 静态库 ar (!<arch>\n) 归档成员编解码器（支持 `read_member`、`read_member_at`、`encode_header`、`encode_archive`、`is_ar_archive`），校验与生成 60 字节成员头、结束魔数 (`\n)、十进制大小与偶数对齐。
 
 ## 架构设计
 
