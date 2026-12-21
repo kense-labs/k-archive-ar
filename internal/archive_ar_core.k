@@ -2,7 +2,7 @@ namespace archive_ar_core;
 
 import std;
 
-fn parse_dec_padded(s: const u8[:]) -> i64, bool {
+inline fn parse_dec_padded(s: const u8[:]) -> i64, bool {
     var acc:    i64 = 0;
     var digits: i64 = 0;
     for i in s.len {
@@ -20,7 +20,7 @@ fn parse_dec_padded(s: const u8[:]) -> i64, bool {
     return acc, digits > 0;
 }
 
-fn trim_name(s: const u8[:]) -> const u8[:] {
+inline fn trim_name(s: const u8[:]) -> const u8[:] {
     var end = s.len;
     while end > 0 && (s[end - 1] == 32 || s[end - 1] == 47) {
         end -= 1;

@@ -10,7 +10,7 @@ struct ArMember {
     next_off: i64      = 0,
 }
 
-fn ar_diagnostic(rc: i64) -> const u8[:] {
+inline fn ar_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_ar_magic"; }
     if rc == 2 { return "invalid_member_trailer"; }
@@ -18,7 +18,7 @@ fn ar_diagnostic(rc: i64) -> const u8[:] {
     return "truncated_member";
 }
 
-fn read_member(buf: const u8[:], max_size: i64, out: ArMember&) -> i64 {
+inline fn read_member(buf: const u8[:], max_size: i64, out: ArMember&) -> i64 {
     out = ArMember { .. };
     if buf.len < 68 || !starts_with(buf, "!<arch>\n") {
         return 1;
@@ -31,7 +31,7 @@ fn read_member(buf: const u8[:], max_size: i64, out: ArMember&) -> i64 {
     if !ok_s || sz < 0 || sz > max_size {
         return 3;
     }
-    let padded = if (sz % 2) == 1 { sz + 1 } else { sz };
+    let padded = if (sz & 1) == 1 { sz + 1 } else { sz };
     if 68 + sz > buf.len {
         return 4;
     }
